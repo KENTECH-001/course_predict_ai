@@ -1,3 +1,4 @@
+
 {% load static %}
 
 <!DOCTYPE html>
@@ -64,7 +65,18 @@
 
                     <p>
                         Learning platform:
-                        <strong>{{ selected_course.course_organization }}</strong>
+
+                        {% if selected_course_organization_url %}
+                            <strong>
+                                <a href="{{ selected_course_organization_url }}"
+                                   target="_blank"
+                                   rel="noopener noreferrer">
+                                    {{ selected_course.course_organization }} ↗
+                                </a>
+                            </strong>
+                        {% else %}
+                            <strong>{{ selected_course.course_organization }}</strong>
+                        {% endif %}
                     </p>
 
                     <span class="difficulty-label">
@@ -120,7 +132,21 @@
 
                                 <div class="recommendation-platform">
                                     <span>AVAILABLE ON</span>
-                                    <strong>{{ course.course_organization }}</strong>
+
+                                    {% if course.organization_url %}
+                                        <strong>
+                                            <a href="{{ course.organization_url }}"
+                                               target="_blank"
+                                               rel="noopener noreferrer">
+                                                {{ course.course_organization }} ↗
+                                            </a>
+                                        </strong>
+                                    {% else %}
+                                        <strong>
+                                            {{ course.course_organization }}
+                                        </strong>
+                                    {% endif %}
+
                                 </div>
 
                                 <div class="recommendation-meta">
@@ -140,12 +166,18 @@
 
                             </div>
 
-                            <!-- Add the actual platform URL here later -->
-                            <a href="#"
-                               class="platform-link"
-                               aria-label="Platform URL coming soon">
-                                Visit Platform <span>↗</span>
-                            </a>
+                            {% if course.organization_url %}
+                                <a href="{{ course.organization_url }}"
+                                   class="platform-link"
+                                   target="_blank"
+                                   rel="noopener noreferrer">
+                                    Visit Platform <span>↗</span>
+                                </a>
+                            {% else %}
+                                <span class="platform-link">
+                                    Website unavailable
+                                </span>
+                            {% endif %}
 
                         </article>
 

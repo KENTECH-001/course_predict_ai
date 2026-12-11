@@ -1,5 +1,6 @@
 from django.shortcuts import render
 from .recommender import courses, recommend_courses
+from .organization_urls import ORGANIZATION_URLS
 
 # Create your views here.
 
@@ -55,15 +56,20 @@ def search_courses(request):
             )
         ].head(20)
 
+
+
         matching_courses = [
-            {
-                'course_id': index,
-                'course_title': row['course_title'],
-                'organization': row['course_organization'],
-                'difficulty': row['course_difficulty'],
-            }
-            for index, row in results.iterrows()
-        ]
+    {
+        'course_id': index,
+        'course_title': row['course_title'],
+        'organization': row['course_organization'],
+        'difficulty': row['course_difficulty'],
+        'organization_url': ORGANIZATION_URLS.get(
+            str(row['course_organization']).strip()
+        ),
+    }
+    for index, row in results.iterrows()
+]
 
     return render(request, 'search_results.html', {
         'keyword': keyword,
@@ -75,10 +81,19 @@ def search_courses(request):
 
 def course_recommendations(request, course_id):
     selected_course = courses.iloc[course_id]
-
     recommendations = recommend_courses(course_id)
+
+    selected_course_organization_url = ORGANIZATION_URLS.get(
+        str(selected_course['course_organization']).strip()
+    )
+
+    for course in recommendations:
+        course['organization_url'] = ORGANIZATION_URLS.get(
+            str(course['course_organization']).strip()
+        )
 
     return render(request, 'recommendations.html', {
         'selected_course': selected_course,
         'recommendations': recommendations,
+        'selected_course_organization_url': selected_course_organization_url,
     })

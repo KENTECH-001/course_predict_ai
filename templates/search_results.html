@@ -103,7 +103,13 @@
 
                                     <div class="result-platform">
                                         <span>LEARNING PLATFORM</span>
-                                        <strong>{{ course.organization }}</strong>
+                                        {% if course.organization_url %}
+                                    <a href="{{ course.organization_url }}" target="_blank" rel="noopener noreferrer">
+                                        {{ course.organization }} ↗
+                                    </a>
+                                {% else %}
+                                    <p>{{ course.organization }}</p>
+                                {% endif %}
                                     </div>
 
                                     <span class="difficulty-label">
